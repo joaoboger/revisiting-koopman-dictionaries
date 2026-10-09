@@ -1,0 +1,22 @@
+[project]
+name = "revisiting-koopman-dictionaries"
+version = "1.0.0"
+description = "Code for 'Revisiting Machine Learning-based Koopman Dictionaries and Prediction'"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy==2.2.6",
+    "scipy==1.15.2",
+    "torch==2.7.1",
+    "scikit-learn==1.7.0",
+    "pandas==2.3.1",
+    "matplotlib==3.10.3",
+    "pyyaml>=6",
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kind"]
