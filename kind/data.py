@@ -108,14 +108,17 @@ HOLDOUTS = {
 CONTROLS = {"duffing_dw": 402, "duffing_sw": 44, "vdp": 11}
 
 
-def load_holdout(system, split, split_seed, holdout=None):
-    """Whole trajectories (no time window) of a planar dataset under a split seed. For train and val with a
-    holdout, returns the kept pairs (X, Y) instead, since removing pairs breaks trajectories apart."""
+def whole_trajectories(system, split, split_seed):
+    """One split of a planar dataset under another split seed, over the whole generated time span."""
     s = SYSTEMS[system]
     z = np.load(path(s.name))
-    data = Dataset(z["x"][split_indices(s.n_traj, s.split, split_seed)[split]], float(z["dt"]))
-    if holdout is None or split == "test":
-        return data
-    X, Y = data.pairs()
+    return Dataset(z["x"][split_indices(s.n_traj, s.split, split_seed)[split]], float(z["dt"]))
+
+
+def holdout_pairs(system, split, split_seed, holdout=None):
+    """Snapshot pairs (X, Y) of the whole trajectories, without those that touch the holdout region."""
+    X, Y = whole_trajectories(system, split, split_seed).pairs()
+    if holdout is None:
+        return X, Y
     keep = holdout.keep(X, Y)
     return X[keep], Y[keep]
