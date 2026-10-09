@@ -38,9 +38,8 @@ def train_one(job):
     if path.exists():
         return f"{path} exists"
     torch.set_num_threads(1)
-    train, val = (data.load_holdout(system, s, split_seed, holdout) for s in ("train", "val"))
-    X, Y = train if holdout else train.pairs()
-    Xv, Yv = val if holdout else val.pairs()
+    X, Y = data.holdout_pairs(system, "train", split_seed, holdout)
+    Xv, Yv = data.holdout_pairs(system, "val", split_seed, holdout)
     overrides = dict(device=device) if row["dictionary"] in runs.LEARNED else {}
     model, info = runs.fit_row(row, X, Y, Xv, Yv, seed, **overrides)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -61,7 +60,7 @@ def evaluate(models, out):
     transient = {"duffing_sw": ["duffing_sw"], "duffing_dw": ["duffing_dw", "duffing_dw_I", "duffing_dw_II",
                                                               "duffing_dw_III"], "vdp": ["vdp"]}
     for case, system, split_seed, holdout in cases():
-        tests = {case: data.load_holdout(system, "test", split_seed).x}
+        tests = {case: data.whole_trajectories(system, "test", split_seed).x}
         if holdout is None:
             tests.update({TRANSIENT[t].name: data.load(TRANSIENT[t].name, "test", window=False, system=TRANSIENT[t]).x
                           for t in transient[system]})
