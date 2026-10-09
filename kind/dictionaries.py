@@ -207,7 +207,7 @@ def mixfunn_bank(eta=ETA):
         "cos": torch.cos,
         "exp-": lambda z: torch.exp(-eta * torch.abs(z)),
         "exp+": lambda z: torch.exp(eta * torch.abs(z)),
-        "sqrt": lambda z: torch.sqrt(0.01 + torch.relu(z)),
+        "sqrt": lambda z: (0.01 + torch.relu(z)) ** 0.5,
         "log": lambda z: torch.log(0.1 + torch.relu(z)),
         "id": lambda z: z,
         "inv": lambda z: z / (z ** 2 + 1e-4),

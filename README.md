@@ -12,7 +12,7 @@ uv sync                      # Python 3.10, pinned versions (pyproject.toml)
 uv run pytest                # checks of the algebra of Sec. III, about 5 s
 ```
 
-Data and trained models are in the release assets `data.zip` (115 MB) and `models.zip` (46 MB); unzip both in the
+Data and trained models are in the release assets `data.zip` (119 MB) and `models.zip` (39 MB); unzip both in the
 repository root. They contain the trajectories of the paper and its trained models (the 166 selected models and the
 279 models of the generalization study), converted to this code's format.
 `scripts/generate_data.py` regenerates the data instead (see the note on chaotic systems below).
