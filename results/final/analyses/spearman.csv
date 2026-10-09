@@ -1,0 +1,9 @@
+protocol,x,y,rho,rho_within_systems,n
+matrix_power,one_step,err_matrix_power,0.3524765089982482,0.3500784929356357,91
+matrix_power,closure,err_matrix_power,0.31328236980410895,0.44034536891679743,91
+matrix_power,one_step,closure,0.8002866698518872,0.683673469387755,91
+matrix_power,closure,gap,0.25734490048844494,0.4680303862346696,87
+reprojection,one_step,err_reprojection,0.799646046837058,0.9642340652348173,90
+reprojection,closure,err_reprojection,0.598765279664156,0.712389161136775,90
+reprojection,one_step,closure,0.8167016504095155,0.7479650273946566,90
+reprojection,closure,gap,0.1689508992879779,0.26343908304341007,90
