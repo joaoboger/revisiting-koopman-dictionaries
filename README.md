@@ -102,7 +102,9 @@ Refitting the fixed dictionaries gives the same k-means centres and the same `K`
 dictionaries selected with `γ_rel ≤ 1e-12`, whose Gram matrices have condition numbers up to 1e17: their `K` agrees
 to a few digits across machines. Training a learned dictionary from the same seed is deterministic on one machine
 but not across machines or library builds: rounding differences change the optimization trajectory within a few
-epochs (this also holds for the original code), so a retrained model is a new sample, comparable with the seed spread.
+epochs, so a retrained model is a new sample. For the double-well MixFunn selected for reprojection, the paper's
+three seeds have test RMSE 1.03e-3, 1.06e-3 and 1.38e-3; retraining them with this code on a laptop CPU gave 3.1e-3,
+1.02e-3 and 6.7e-4, and the original code gave 8.5e-4 for seed 0 on the same laptop.
 
 `generate_data.py` reproduces the planar and Kuramoto-Sivashinsky trajectories to 1e-11. The chaotic attractors
 are integrated through a warm-up of 20-400 time units first, so rounding differences grow and the regenerated
