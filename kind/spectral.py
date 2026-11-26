@@ -99,3 +99,9 @@ def vdp_floquet(mu, rtol=1e-12, atol=1e-12):
     multipliers = np.linalg.eigvals(out.y[2:, -1].reshape(2, 2))
     m = multipliers[np.argmax(np.abs(multipliers - 1))]   # the other multiplier is 1
     return T, float(np.log(np.real(m)) / T)
+
+
+def cycle_eigenvalue(lam, omega_dt):
+    """The eigenvalue of K nearest to the limit-cycle eigenvalue e^{i omega dt} in the complex plane, as for the
+    principal eigenvalues of App. C; matching the angle alone can pick a spurious eigenvalue of small modulus."""
+    return lam[np.argmin(np.abs(lam - np.exp(1j * omega_dt)))]

@@ -18,7 +18,7 @@ from scipy.integrate import solve_ivp
 from scipy.stats import spearmanr
 
 from kind import data, diagnostics, koopman, metrics, runs, systems
-from kind.spectral import vdp_floquet
+from kind.spectral import cycle_eigenvalue, vdp_floquet
 from kind.systems import SYSTEMS
 
 
@@ -105,10 +105,9 @@ def cmd_vdp(a, steps=50):
     period = vdp_floquet(systems.VDP_MU)[0]
     rows = []
     for row, seed, model in selected_models(a.models, "vdp"):
-        lam = np.linalg.eigvals(model.K.numpy())
-        up = lam[lam.imag > 1e-12]
-        j = np.argmin(np.abs(np.angle(up) - 2 * np.pi / period * 0.25))
-        rows.append(dict(dictionary=row["dictionary"], protocol=row["protocol"], seed=seed, eig_modulus=abs(up[j]),
+        lam = cycle_eigenvalue(np.linalg.eigvals(model.K.numpy()), 2 * np.pi / period * 0.25)
+        rows.append(dict(dictionary=row["dictionary"], protocol=row["protocol"], seed=seed, eig_modulus=abs(lam),
+                         eig_dist=abs(lam - np.exp(2j * np.pi / period * 0.25)),
                          **{f"settled50_{p}": metrics.settled_vdp(koopman.rollout(model, test[:, 0], steps, p), truth)
                             for p in koopman.PROTOCOLS}))
     d = pd.DataFrame(rows)
