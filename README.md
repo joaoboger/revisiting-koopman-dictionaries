@@ -1,6 +1,6 @@
-# Revisiting Koopman dictionaries and prediction
+# Revisiting Machine Learning for Koopman Operator Methods
 
-Code for *Revisiting Machine Learning-based Koopman Dictionaries and Prediction* (Böger, Bohn Lassen, Mauroy, Pereira).
+Code for *Revisiting Machine Learning for Koopman Operator Methods* (Böger, Bohn Lassen, Zagli, Driscoll, Pereira).
 It fits fixed (Hermite, thin-plate spline, Gaussian, POD) and learned (MLP, MixFunn) Koopman dictionaries on seven
 systems and evaluates every model under the two prediction protocols of the paper: matrix power, `B K^k ψ̄(x0)`, and
 coordinate reprojection, the iteration of `F̂(x) = B K ψ̄(x)`.
@@ -20,16 +20,17 @@ repository root. They contain the trajectories of the paper and its trained mode
 ## Reproducing the paper
 
 With the released models every script below runs on a laptop CPU and reproduces the paper's numbers; the outputs are
-committed in `results/final/`.
+committed in `results/final/` (and `results/exp019/` for Sec. S4).
 
 | Paper | Command | Output | Time |
 |---|---|---|---|
-| Table IV, Fig. 4, Sec. V A | `uv run python scripts/evaluate.py` | `table_main.csv`, `ratios.csv`, `no_skill.csv` | 10 s |
-| Fig. 5, Sec. V B, App. E tables (diagnostics, ablation of `K`) | `uv run python scripts/analyses.py diagnostics` | `analyses/diagnostics.csv`, `spearman.csv` | 1 min |
-| Fig. 6, Van der Pol, Table V | `uv run python scripts/analyses.py limitmap vdp lyapunov vpt` | `analyses/limitmap.csv`, `vdp.csv`, `vpt.csv` | 20 min |
-| App. C, Sec. V E | `uv run python scripts/spectral.py` | `analyses/spectral*.csv` | 30 s |
-| Fig. 7, Sec. V D, generalization tables | `uv run python scripts/generalization.py evaluate` | `generalization/*.csv` | 4 min |
-| Selection, App. D | `uv run python scripts/search.py select` | `results/search/selected_from_runs.csv` | 10 s |
+| Tables I–II, Fig. 2, Sec. V A | `uv run python scripts/evaluate.py` | `table_main.csv`, `ratios.csv`, `no_skill.csv` | 10 s |
+| Figs. 3 & 10, Sec. V B, App. E Tables VI–VII | `uv run python scripts/analyses.py diagnostics` | `analyses/diagnostics.csv`, `spearman.csv` | 1 min |
+| Figs. 4–6, Van der Pol, Tables I–II (VPT) | `uv run python scripts/analyses.py limitmap vdp lyapunov vpt` | `analyses/limitmap.csv`, `vdp.csv`, `vpt.csv` | 20 min |
+| Fig. 7, App. C Table IV, Sec. V E, Figs. S1–S2 | `uv run python scripts/spectral.py` | `analyses/spectral*.csv` | 30 s |
+| Table III, Sec. V D, Sec. S2 Tables S5–S12 | `uv run python scripts/generalization.py evaluate` | `generalization/*.csv` | 4 min |
+| Sec. S4, Fig. S3, Table S13 | `uv run python scripts/correlations.py run <system>`, then `plot` and `table` | `results/exp019/` (`summary.csv`, `paper/`) | 35 min |
+| Selection, App. D, Sec. S1 Tables S1–S3 | `uv run python scripts/search.py select` | `results/search/selected_from_runs.csv` | 10 s |
 
 To retrain instead of using the released models:
 
@@ -44,20 +45,20 @@ To retrain instead of using the released models:
 
 ```
 kind/
-  systems.py       vector fields, Kuramoto-Sivashinsky (ETDRK4), initial conditions, dataset settings (Table II)
-  data.py          generation, trajectory-level splits, training window, snapshot pairs, holdout regions (Table III)
-  dictionaries.py  psi_bar(x) = [x, 1, psi(x)] for every dictionary family (Sec. IV B-C)
+  systems.py       vector fields, Kuramoto-Sivashinsky (ETDRK4), initial conditions, dataset settings (Table V)
+  data.py          generation, trajectory-level splits, training window, snapshot pairs, holdout regions (Table S4)
+  dictionaries.py  psi_bar(x) = [x, 1, psi(x)] for every dictionary family (Sec. IV A)
   koopman.py       ridge estimate of K (Eq. 27), the surrogate F_hat (Eq. 14), both protocols (Eqs. 10, 15)
   train.py         fitting: closed form for fixed dictionaries, joint training for learned ones (Eq. 6)
-  metrics.py       pooled RMSE, normalized error (Eq. 30), valid prediction time, settled fraction, no-skill references
+  metrics.py       pooled RMSE, normalized error (Eq. 29), VPT, settled fraction, lagged correlations and spectra
   diagnostics.py   one-step state error, centred closure residual (Eq. 25), effective rank, cond(G), ablation of K
-  spectral.py      eigenpairs of K, ResDMD residuals (Eqs. C1-C2), principal eigenvalues, Jacobian of F_hat (Eq. 26)
-  selection.py     eligibility and validation-only selection (Sec. IV F)
+  spectral.py      eigenpairs of K, ResDMD residuals (App. C), principal eigenvalues, Jacobian of F_hat (Eq. 26)
+  selection.py     eligibility and validation-only selection (Sec. IV D)
   runs.py          the selected configurations and their model files
 configs/selected.csv          the configuration selected for every system, dictionary and protocol
 results/search/validation_runs.csv   validation results of every configuration of the search
 scripts/                      one script per part of the paper (table above)
-tests/                        numerical checks of Sec. III and of the dictionary sizes
+tests/                        numerical checks of Sec. III, dictionary sizes, spectral matching and weak statistics
 ```
 
 ## Conventions
@@ -97,7 +98,7 @@ tests/                        numerical checks of Sec. III and of the dictionary
 ## Reproducibility
 
 The released models reproduce the paper's test errors to 3e-7 (relative) and the derived numbers, except the
-bootstrap intervals of Sec. V E (resampling order) and the Lyapunov exponents (below), which differ in the last digit.
+Lyapunov exponents (below), which differ in the last digit.
 Refitting the fixed dictionaries gives the same k-means centres and the same `K` to 1e-7, except for Gaussian
 dictionaries selected with `γ_rel ≤ 1e-12`, whose Gram matrices have condition numbers up to 1e17: their `K` agrees
 to a few digits across machines. Training a learned dictionary from the same seed is deterministic on one machine
