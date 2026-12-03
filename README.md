@@ -1,9 +1,37 @@
 # Revisiting Machine Learning for Koopman Operator Methods
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24783787.svg)](https://doi.org/10.5281/zenodo.24783787)
+
 Code for *Revisiting Machine Learning for Koopman Operator Methods* (Böger, Bohn Lassen, Zagli, Driscoll, Pereira).
 It fits fixed (Hermite, thin-plate spline, Gaussian, POD) and learned (MLP, MixFunn) Koopman dictionaries on seven
 systems and evaluates every model under the two prediction protocols of the paper: matrix power, `B K^k ψ̄(x0)`, and
 coordinate reprojection, the iteration of `F̂(x) = B K ψ̄(x)`.
+
+## Key results
+
+<p align="center">
+  <img src="docs/figures/protocols.png" width="100%" alt="Matrix power vs. coordinate reprojection protocols and rows of K">
+</p>
+
+*Two prediction protocols from the same fitted dictionary and Koopman matrix `K`: (a) matrix power advances linearly in lifted space; (b) coordinate reprojection iterates a nonlinear state-space surrogate `F̂ = B K ψ̄` and discards the nonlinear-observable rows of `K` (c).*
+
+<p align="center">
+  <img src="docs/figures/ratio.png" width="62%" alt="Best fixed RMSE divided by learned RMSE across seven systems">
+</p>
+
+*Best fixed-dictionary RMSE divided by learned-dictionary RMSE across all seven systems (above 1 favors learned): under matrix power (a), fixed and learned dictionaries perform within a factor of two with no family consistently dominant; under reprojection (b), learned dictionaries lead strongly on the planar systems, Thomas, and KS, while degree-two Hermite matches them on Lorenz-63 and Rössler.*
+
+<p align="center">
+  <img src="docs/figures/limitmap.png" width="100%" alt="Double-well Duffing basins under matrix power and coordinate reprojection">
+</p>
+
+*Long-horizon double-well Duffing basins (`t = 100`): matrix-power rollouts leave most initial conditions outside either well (59–96%), whereas coordinate reprojection recovers 95.6–99.9% of the true basins across all five dictionary families.*
+
+<p align="center">
+  <img src="docs/figures/attractors.png" width="62%" alt="Chaotic attractor trajectories and normalized prediction error">
+</p>
+
+*Chaotic attractors (Lorenz-63, Rössler, Thomas): matrix-power trajectories collapse toward the mean predictor, while reprojection tracks the attractor; degree-two Hermite matches or beats MixFunn on Lorenz-63 and Rössler, whereas MixFunn leads on Thomas.*
 
 ## Setup
 
@@ -12,7 +40,7 @@ uv sync                      # Python 3.10, pinned versions (pyproject.toml)
 uv run pytest                # checks of the algebra of Sec. III, about 5 s
 ```
 
-Data and trained models are in the release assets `data.zip` (119 MB) and `models.zip` (39 MB); unzip both in the
+Data and trained models are in the release assets `data.zip` (119 MB) and `models.zip` (39 MB) on [GitHub Releases](https://github.com/joaoboger/revisiting-koopman-dictionaries/releases/tag/v1.1) and [Zenodo](https://doi.org/10.5281/zenodo.24783787); unzip both in the
 repository root. They contain the trajectories of the paper and its trained models (the 166 selected models and the
 279 models of the generalization study), converted to this code's format.
 `scripts/generate_data.py` regenerates the data instead (see the note on chaotic systems below).
